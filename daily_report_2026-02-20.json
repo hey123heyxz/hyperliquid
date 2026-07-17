@@ -1,0 +1,51 @@
+{
+  "date": "2026-02-20",
+  "status": "critical_alert",
+  "alert": "代理连接失败导致风控停止，账户余额异常",
+  "total_trades": 0,
+  "net_pnl": -68.14,
+  "account_value": 0.0,
+  "peak_balance": 68.14,
+  "event_timeline": [
+    {
+      "time": "17:31",
+      "event": "Bot 启动，正常运行"
+    },
+    {
+      "time": "22:59",
+      "event": "最后一个完整交易周期"
+    },
+    {
+      "time": "23:02",
+      "event": "代理连接失败（127.0.0.1:1082 拒绝连接）"
+    },
+    {
+      "time": "23:02",
+      "event": "风控检测到 100% 回撤，触发停止"
+    }
+  ],
+  "problem_analysis": {
+    "proxy_failure": "代理连接中断，无法连接到 127.0.0.1:1082",
+    "risk_control_misjudgment": "无法获取账户状态，风控系统误判为 100% 回撤",
+    "account_status_unknown": "无法确认是真实亏损还是代理故障导致的误判"
+  },
+  "strategy_status": {
+    "grid": "已停止（风控触发）",
+    "momentum": "已禁用",
+    "current_positions": "未知（API 连接失败）"
+  },
+  "immediate_actions_required": [
+    "检查代理服务状态（cute-cloud xray-core）",
+    "确认账户实际余额和持仓",
+    "检查是否有未平仓头寸导致的亏损",
+    "重启 bot 前需要手动验证账户状态"
+  ],
+  "recommendations": [
+    "暂停 bot 运行，等待代理恢复",
+    "手动登录 Hyperliquid 确认账户状态",
+    "检查 xray-core 日志和代理连接",
+    "如确认账户完全亏损，需要重新充值后重启策略",
+    "改进风控逻辑：当 API 连接失败时应该暂停而不是误判"
+  ],
+  "note": "API 连接超时，基于日志和风控告警生成报告"
+}

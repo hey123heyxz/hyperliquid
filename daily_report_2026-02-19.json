@@ -1,0 +1,23 @@
+{
+  "date": "2026-02-19",
+  "status": "no_trades",
+  "reason": "市场流动性不足或策略未触发",
+  "total_trades": 0,
+  "account_value": "pending_api",
+  "strategy_status": {
+    "grid": {
+      "enabled": true,
+      "symbol": "BTC",
+      "spread_pct": 0.22,
+      "levels": 2,
+      "leverage": 3,
+      "notional_per_level": 16.0,
+      "allocation_pct": 1.0
+    },
+    "momentum": {
+      "enabled": false,
+      "reason": "已取消"
+    }
+  },
+  "note": "API 连接超时，基于策略缓存生成报告"
+}
